@@ -1,0 +1,85 @@
+name: Build and Deploy APT Repo
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+  repository_dispatch:
+    types: [update-repo]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install dpkg-dev & apt-utils
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y dpkg-dev apt-utils bzip2
+
+      - name: Download latest .deb assets from GitHub releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p site/debs
+          cp index.html site/
+          [ -f CydiaIcon.png ] && cp CydiaIcon.png site/ || true
+
+          REPOS=(
+            "saihgupr/audiostream"
+            "saihgupr/podcast-this"
+            "saihgupr/musicremote"
+            "saihgupr/remotecompanion"
+          )
+
+          for repo in "${REPOS[@]}"; do
+            echo "Fetching releases for $repo..."
+            gh release download --repo "$repo" --pattern "*.deb" --dir site/debs --clobber || echo "No .deb assets found for $repo"
+          done
+
+      - name: Generate Packages & Release metadata
+        run: |
+          cd site
+          dpkg-scanpackages -m debs /dev/null > Packages
+          gzip -9c Packages > Packages.gz
+          bzip2 -9c Packages > Packages.bz2
+
+          apt-ftparchive \
+            -o APT::FTPArchive::Release::Origin="Saihgupr" \
+            -o APT::FTPArchive::Release::Label="Saihgupr" \
+            -o APT::FTPArchive::Release::Suite="stable" \
+            -o APT::FTPArchive::Release::Version="1.0" \
+            -o APT::FTPArchive::Release::Codename="ios" \
+            -o APT::FTPArchive::Release::Architectures="iphoneos-arm iphoneos-arm64 iphoneos-arm64e" \
+            -o APT::FTPArchive::Release::Components="main" \
+            -o APT::FTPArchive::Release::Description="Saihgupr's iOS Tweaks & CLI Tools" \
+            release . > Release
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
