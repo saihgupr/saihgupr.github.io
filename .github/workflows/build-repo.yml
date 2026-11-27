@@ -35,8 +35,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p site/debs
-          cp index.html site/
+          cp index.html style.css site/
           [ -f CydiaIcon.png ] && cp CydiaIcon.png site/ || true
+          [ -d icons ] && cp -r icons site/ || true
 
           REPOS=(
             "saihgupr/audiostream"
@@ -50,7 +51,7 @@ jobs:
             gh release download --repo "$repo" --pattern "*.deb" --dir site/debs --clobber || echo "No .deb assets found for $repo"
           done
 
-      - name: Generate Packages & Release metadata
+      - name: Generate Packages, Release, and packages.json metadata
         run: |
           cd site
           dpkg-scanpackages -m debs /dev/null > Packages
@@ -67,6 +68,41 @@ jobs:
             -o APT::FTPArchive::Release::Components="main" \
             -o APT::FTPArchive::Release::Description="Saihgupr's iOS Tweaks & CLI Tools" \
             release . > Release
+
+          python3 - <<'PY'
+          import email.parser
+          import json
+          import pathlib
+          from datetime import datetime, timezone
+
+          raw = pathlib.Path("Packages").read_text(encoding="utf-8", errors="replace")
+          parser = email.parser.Parser()
+          entries = []
+          for block in raw.strip().split("\n\n"):
+              if not block.strip():
+                  continue
+              msg = parser.parsestr(block)
+              pkg = msg.get("Package", "").strip()
+              if not pkg:
+                  continue
+              entries.append({
+                  "package": pkg,
+                  "name": msg.get("Name", pkg).strip(),
+                  "version": msg.get("Version", "").strip(),
+                  "architecture": msg.get("Architecture", "").strip(),
+                  "section": msg.get("Section", "").strip(),
+                  "description": msg.get("Description", "").strip(),
+                  "filename": msg.get("Filename", "").strip(),
+                  "size": int(msg.get("Size", "0") or 0),
+                  "depiction": msg.get("Depiction", "").strip(),
+              })
+
+          payload = {
+              "generatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+              "packages": entries,
+          }
+          pathlib.Path("packages.json").write_text(json.dumps(payload, indent=2), encoding="utf-8")
+          PY
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
