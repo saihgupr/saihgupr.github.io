@@ -6,6 +6,7 @@ A Sileo & Zebra compatible APT repository hosted on GitHub Pages that automatica
 - `saihgupr/podcast-this`
 - `saihgupr/musicremote`
 - `saihgupr/remotecompanion`
+- `saihgupr/AudioHandoff`
 
 ## Setup
 

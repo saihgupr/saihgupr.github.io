@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Saihgupr — iOS Tweaks, Apps &amp; APT Repository</title>
-  <meta name="description" content="Official APT repository and app showcase for Saihgupr's jailbroken iOS tweaks, native apps, and CLI tools: RemoteCompanion, AudioStream, PodcastThis, and MusicRemote.">
+  <meta name="description" content="Official APT repository and app showcase for Saihgupr's jailbroken iOS tweaks, native apps, and CLI tools: RemoteCompanion, AudioHandoff, AudioStream, PodcastThis, and MusicRemote.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://saihgupr.github.io/">
   <meta property="og:title" content="Saihgupr — iOS Tweaks, Apps &amp; APT Repository">
-  <meta property="og:description" content="Add https://saihgupr.github.io in Sileo or Zebra for RemoteCompanion, AudioStream, PodcastThis, and MusicRemote.">
+  <meta property="og:description" content="Add https://saihgupr.github.io in Sileo or Zebra for RemoteCompanion, AudioHandoff, AudioStream, PodcastThis, and MusicRemote.">
   <meta property="og:image" content="https://saihgupr.github.io/CydiaIcon.png">
   <link rel="icon" type="image/png" href="CydiaIcon.png">
   <link rel="apple-touch-icon" href="CydiaIcon.png">
@@ -53,11 +53,11 @@
       <div>
         <div class="status-pill">
           <span class="status-dot" aria-hidden="true"></span>
-          <span id="repoSummary">4 packages · Rootless &amp; Rootful</span>
+          <span id="repoSummary">5 packages · Rootless &amp; Rootful</span>
         </div>
         <h1 id="hero-title">Tweaks &amp; apps for jailbroken iOS.</h1>
         <p class="hero-lead">
-          One APT source for all of Saihgupr's iOS projects — system automation, self-hosted audio, offline YouTube podcasts, and CLI Music control.
+          One APT source for all of Saihgupr's iOS projects — system automation, Bluetooth headphone handoff, self-hosted audio, offline YouTube podcasts, and CLI Music control.
         </p>
       </div>
 
@@ -144,6 +144,44 @@
                 <span>Releases</span>
               </a>
             </div>
+          </div>
+        </article>
+
+        <!-- AudioHandoff -->
+        <article class="pkg-card" data-package="com.saihgupr.audiohandoff" data-category="tweak">
+          <div class="pkg-head">
+            <img src="icons/audiohandoff.png" alt="AudioHandoff icon" class="pkg-icon pkg-icon--light">
+            <div class="pkg-title-wrap">
+              <div class="pkg-title-row">
+                <h3 class="pkg-name">AudioHandoff</h3>
+                <span class="pkg-version" data-version>v1.0.0</span>
+              </div>
+              <div class="pkg-subrow">
+                <span class="kind-badge kind-badge--tweak">Tweak</span>
+                <span class="pkg-id">com.saihgupr.audiohandoff</span>
+              </div>
+            </div>
+          </div>
+          <p class="pkg-desc">
+            AirPods-style automatic Bluetooth headphone switching for any headphones across iOS, macOS, and Android. Start playback on one device and the current holder pauses and hands them over. Includes a Control Center tile and RemoteCompanion actions.
+          </p>
+          <div class="pkg-specs">
+            <span class="spec-chip">iOS 14+</span>
+            <span class="spec-chip" data-arch>arm64 · arm</span>
+            <span class="spec-chip">Rootless &amp; Rootful</span>
+          </div>
+          <div class="pkg-actions">
+            <div class="pkg-links">
+              <a href="https://github.com/saihgupr/AudioHandoff" class="btn-link btn-link--primary" target="_blank" rel="noopener">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://github.com/saihgupr/AudioHandoff/releases" class="btn-link btn-link--ghost" target="_blank" rel="noopener">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Releases</span>
+              </a>
+            </div>
+            <div class="deb-links" data-debs></div>
           </div>
         </article>
 
