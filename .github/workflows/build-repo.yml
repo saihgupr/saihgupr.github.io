@@ -56,6 +56,32 @@ jobs:
         run: |
           cd site
           dpkg-scanpackages -m debs /dev/null > Packages
+          python3 - <<'PY'
+          import email.parser
+          import pathlib
+
+          icon_fallbacks = {
+              "com.saihgupr.audiohandoff": "https://saihgupr.github.io/icons/audiohandoff.png",
+          }
+
+          packages_path = pathlib.Path("Packages")
+          raw = packages_path.read_text(encoding="utf-8", errors="replace")
+          parser = email.parser.Parser()
+          updated_blocks = []
+          for block in raw.strip().split("\n\n"):
+              if not block.strip():
+                  continue
+              msg = parser.parsestr(block)
+              pkg = msg.get("Package", "").strip()
+              icon = icon_fallbacks.get(pkg)
+              if icon and not msg.get("Icon", "").strip():
+                  block = f"{block}\nIcon: {icon}"
+              updated_blocks.append(block)
+          packages_path.write_text(
+              "\n\n".join(updated_blocks) + ("\n\n" if updated_blocks else ""),
+              encoding="utf-8",
+          )
+          PY
           gzip -9c Packages > Packages.gz
           bzip2 -9c Packages > Packages.bz2
 
